@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework> 
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyTitle>Archive Extractor</AssemblyTitle>
+    <Product>Archive Extractor</Product>
+    <Description>A modern multi-format archive file handler for Windows (ZIP, RAR, 7Z, etc.)</Description>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>
