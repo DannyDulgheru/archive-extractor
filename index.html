@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive Extractor - Modern Windows Archive Manager</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Download Section */
+        .download-section {
+            background: white;
+            margin: -50px auto 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .version-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Formats Section */
+        .formats {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .formats h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .format-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .format-status {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .format-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .format-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Requirements */
+        .requirements {
+            padding: 4rem 0;
+            background: #667eea;
+            color: white;
+            text-align: center;
+        }
+
+        .requirements h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .req-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .req-item h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .github-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .github-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 3rem;
+            }
+
+            .download-section {
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">📦</div>
+            <h1>Archive Extractor</h1>
+            <p class="tagline">Aplicație modernă Windows pentru gestionarea arhivelor cu suport dark mode</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Download Section -->
+        <section class="download-section">
+            <div class="container">
+                <h2>Descarcă acum</h2>
+                <p style="margin-bottom: 2rem; color: #666;">Aplicație gratuită pentru Windows 10/11</p>
+                
+                <a href="https://github.com/DannyDulgheru/archive-extractor/releases/download/v1.0.0/ArchiveExtractor-v1.0.0-win-x64.zip" class="download-btn">
+                    <span>⬇️</span>
+                    Descarcă Archive Extractor
+                </a>
+                
+                <div class="version-info">
+                    <p>Versiunea 1.0.0 • Windows x64 • ~66MB</p>
+                    <p>Fără instalare necesară - rulează direct!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Funcționalități</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🌙</div>
+                        <h3>Dark Mode Automat</h3>
+                        <p>Detectează automat tema sistemului Windows și își adaptează interface pentru o experiență optimă zi și noapte.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">📦</div>
+                        <h3>Extragere Directă</h3>
+                        <p>Extragere automată pentru ZIP, 7Z și RAR cu progress bar în timp real. Șterge automat arhiva după extragere.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Design Modern</h3>
+                        <p>Interface modernă Windows Forms cu styling inspirat din WinUI 3 pentru o experiență nativă și elegantă.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">📂</div>
+                        <h3>Deschidere Automată</h3>
+                        <p>După extragere, se deschide automat folderul cu fișierele extrase pentru acces rapid la conținut.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Fără Instalare</h3>
+                        <p>Aplicație portabilă - nu necesită instalare. Descomprimă și rulează direct din orice locație.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🔧</div>
+                        <h3>Ușor de Folosit</h3>
+                        <p>Drag & drop pe executabil sau rulare din linia de comandă. Interface simplă cu doar două butoane principale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supported Formats -->
+        <section class="formats">
+            <div class="container">
+                <h2>Formate Suportate</h2>
+                <div class="format-grid">
+                    <div class="format-card">
+                        <div class="format-status">✅</div>
+                        <div class="format-name">ZIP</div>
+                        <div class="format-desc">Extragere nativă completă</div>
+                    </div>
+                    
+                    <div class="format-card">
+                        <div class="format-status">✅</div>
+                        <div class="format-name">7Z</div>
+                        <div class="format-desc">Extragere prin 7-Zip</div>
+                    </div>
+                    
+                    <div class="format-card">
+                        <div class="format-status">✅</div>
+                        <div class="format-name">RAR</div>
+                        <div class="format-desc">Extragere prin 7-Zip</div>
+                    </div>
+                    
+                    <div class="format-card">
+                        <div class="format-status">🔄</div>
+                        <div class="format-name">TAR</div>
+                        <div class="format-desc">Deschidere cu aplicația implicită</div>
+                    </div>
+                    
+                    <div class="format-card">
+                        <div class="format-status">🔄</div>
+                        <div class="format-name">GZ</div>
+                        <div class="format-desc">Deschidere cu aplicația implicită</div>
+                    </div>
+                    
+                    <div class="format-card">
+                        <div class="format-status">🔄</div>
+                        <div class="format-name">ISO</div>
+                        <div class="format-desc">Deschidere cu aplicația implicită</div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; color: #666; margin-top: 2rem;">
+                    și multe altele: BZ2, XZ, CAB, ACE, ARJ
+                </p>
+            </div>
+        </section>
+
+        <!-- Requirements -->
+        <section class="requirements">
+            <div class="container">
+                <h2>Cerințe de Sistem</h2>
+                <div class="req-grid">
+                    <div class="req-item">
+                        <h3>💻 Sistem de Operare</h3>
+                        <p>Windows 10 sau Windows 11<br>
+                        Arhitectura x64</p>
+                    </div>
+                    
+                    <div class="req-item">
+                        <h3>⚙️ Runtime</h3>
+                        <p>.NET 8.0 inclus în aplicație<br>
+                        Nu necesită instalare separată</p>
+                    </div>
+                    
+                    <div class="req-item">
+                        <h3>🔧 Opțional</h3>
+                        <p><a href="https://www.7-zip.org/" style="color: white;">7-Zip</a> pentru suport 7Z/RAR<br>
+                        Fără 7-Zip: deschidere cu aplicația implicită</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Archive Extractor • Open Source</p>
+            <p>
+                <a href="https://github.com/DannyDulgheru/archive-extractor" class="github-link">
+                    Ver codul sursă pe GitHub
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple download tracking
+        document.querySelector('.download-btn').addEventListener('click', function() {
+            console.log('Download started for Archive Extractor v1.0.0');
+        });
+
+        // Smooth scrolling for any anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
